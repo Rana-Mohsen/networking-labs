@@ -1,0 +1,17 @@
+hostname R8
+
+interface FastEthernet0/0
+ ip address 10.1.1.4 255.255.255.0
+
+interface Serial2/0
+ ip address 40.0.0.1 255.255.255.0
+
+router ospf 1
+ router-id 8.8.8.8
+ area 30 nssa no-summary
+ area 40 nssa no-summary
+ network 10.1.1.4 0.0.0.0 area 0
+ network 40.0.0.1 0.0.0.0 area 40
+```
+
+**Role:** OSPF ABR connecting Area 0, Area 30, and Area 40. Configured as an NSSA ABR for Areas 30 and 40, with `no-summary` making both areas totally NSSA.

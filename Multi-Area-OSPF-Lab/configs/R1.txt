@@ -1,0 +1,43 @@
+# R1 Configuration
+
+```text
+hostname R1
+
+interface FastEthernet0/0
+ ip address 10.1.1.1 255.255.255.0
+ ip nat inside
+ no shutdown
+
+interface Serial1/0
+ ip address 50.0.0.1 255.255.255.0
+ ip nat outside
+ no shutdown
+
+interface Serial1/1
+ ip address 192.168.1.1 255.255.255.0
+ ip nat inside
+ no shutdown
+
+router ospf 1
+ router-id 1.1.1.1
+ redistribute rip subnets
+ network 10.1.1.1 0.0.0.0 area 0
+ default-information originate
+
+router rip
+ version 2
+ network 192.168.1.0
+ no auto-summary
+
+ip route 0.0.0.0 0.0.0.0 50.0.0.2
+
+access-list 1 permit 10.0.0.0 0.255.255.255
+access-list 1 permit 20.0.0.0 0.255.255.255
+access-list 1 permit 30.0.0.0 0.255.255.255
+access-list 1 permit 40.0.0.0 0.255.255.255
+access-list 1 permit 60.0.0.0 0.255.255.255
+access-list 1 permit 70.0.0.0 0.255.255.255
+access-list 1 permit 80.0.0.0 0.255.255.255
+
+ip nat inside source list 1 interface Serial1/0 overload
+```

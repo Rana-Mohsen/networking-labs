@@ -1,0 +1,29 @@
+### R4 Configuration
+
+```cisco
+hostname R4
+
+interface Loopback0
+ ip address 20.1.1.1 255.255.255.0
+
+interface Loopback1
+ ip address 20.1.2.1 255.255.255.0
+
+interface Loopback2
+ ip address 20.1.3.1 255.255.255.0
+
+interface Serial1/1
+ ip address 10.1.20.2 255.255.255.0
+
+interface Serial1/2
+ ip address 80.0.0.1 255.255.255.0
+
+router ospf 1
+ router-id 4.4.4.4
+ area 20 virtual-link 2.2.2.2
+ network 10.1.20.2 0.0.0.0 area 20
+ network 20.1.0.0 0.0.255.255 area 20
+ network 80.0.0.1 0.0.0.0 area 80
+```
+
+**Role:** OSPF ABR connecting Area 20 and Area 80, with a virtual link to R2 (`2.2.2.2`) through Area 20. R4 also advertises three Loopback networks (`20.1.1.0/24`, `20.1.2.0/24`, and `20.1.3.0/24`) into Area 20.
