@@ -11,7 +11,7 @@ The lab simulates a small enterprise network connected to an ISP, with an intern
 
 ## Network Topology
 
-![Static NAT Network Topology](topology/topology.png)
+![Static NAT Network Topology](topology.png)
 
 ### Network Addressing
 
@@ -82,7 +82,7 @@ show ip route 203.0.113.10
 
 The ISP routing table should contain a static route pointing to 200.0.113.2.
 
-![ISP Routing Table](screenshots/isp-routes.png)
+![ISP Routing Table](screenshots/ISP-routes.png)
 
 ### 3. Test External Access
 
