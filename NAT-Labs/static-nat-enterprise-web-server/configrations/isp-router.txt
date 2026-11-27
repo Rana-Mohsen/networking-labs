@@ -1,0 +1,19 @@
+
+! ==========================================
+! ISP Router - Static Route
+! Cisco 2911
+! ==========================================
+
+enable
+configure terminal
+
+! Route to Company's Public NAT IP
+ip route 203.0.113.10 255.255.255.255 200.0.113.2
+
+end
+write memory
+
+! Verification
+show ip route
+show ip route 203.0.113.10
+show ip arp
