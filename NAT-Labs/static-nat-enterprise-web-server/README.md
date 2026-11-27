@@ -11,7 +11,7 @@ The lab simulates a small enterprise network connected to an ISP, with an intern
 
 ## Network Topology
 
-![Static NAT Network Topology](topology/static-nat-topology.png)
+![Static NAT Network Topology](topology/topology.png)
 
 ### Network Addressing
 
@@ -60,15 +60,8 @@ For the complete configurations, see:
 - [Company Edge Router](configurations/edge-router.txt)
 - [ISP Router](configurations/isp-router.txt)
 
-### 1. Verify Static NAT Configuration
 
-```cisco
-show running-config
-```
-
-![Static NAT Configuration](screenshots/static-nat-configuration.png)
-
-### 2. Verify NAT Translations
+### 1. Verify NAT Translations
 
 ```cisco
 show ip nat translations
@@ -81,7 +74,7 @@ Expected mapping:
 
 ![NAT Translation Table](screenshots/nat-translations.png)
 
-### 3. Verify ISP Routing
+### 2. Verify ISP Routing
 
 ```cisco
 show ip route 203.0.113.10
@@ -89,9 +82,9 @@ show ip route 203.0.113.10
 
 The ISP routing table should contain a static route pointing to 200.0.113.2.
 
-![ISP Routing Table](screenshots/isp-routing-table.png)
+![ISP Routing Table](screenshots/isp-routes.png)
 
-### 4. Test External Access
+### 3. Test External Access
 
 From the external client, access the internal web server using its public NAT address:
 
@@ -139,7 +132,7 @@ Both directions should work successfully.
 
 ## Lab Files
 
-- [Download Packet Tracer Project](Static-NAT-Lab.pkt)
+- [Download Packet Tracer Project](static-nat-enterprise-web-server.pkt)
 - [Company Edge Router Configuration](configurations/edge-router.txt)
 - [ISP Router Configuration](configurations/isp-router.txt)
 
